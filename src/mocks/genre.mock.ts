@@ -1,0 +1,18 @@
+export const mockGenreData: string[] = [
+  "Action",
+  "Adventure",
+  "Comedy",
+  "Drama",
+  "Fantasy",
+  "Sci-Fi",
+  "Slice of Life",
+  "Sports",
+  "Supernatural",
+  "Thriller",
+  "Romance",
+  "Mystery",
+  "Horror",
+  "Mecha",
+  "Music",
+  "Psychological",
+];
