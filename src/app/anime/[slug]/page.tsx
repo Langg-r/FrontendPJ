@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { EpisodeCard } from "@/components/EpisodeCard";
 import { AnimeCardSkeleton } from "@/components/Skeletons";
 import { EmptyState } from "@/components/EmptyState";
+import { formatSynopsis } from "@/lib/utils";
 import {
   Play,
   Star,
@@ -157,8 +158,9 @@ export default function AnimeDetailPage({
           src={anime.poster || "/placeholder-banner.jpg"}
           alt={anime.title || "Anime"}
           fill
+          sizes="100vw"
           className="object-cover"
-          priority
+          preload
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
@@ -166,14 +168,15 @@ export default function AnimeDetailPage({
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
           <div className="container max-w-7xl">
             <div className="flex flex-col md:flex-row gap-6">
-              <div className="relative w-48 h-72 flex-shrink-0 rounded-lg overflow-hidden shadow-2xl hidden md:block">
-                <Image
-                  src={anime.poster || "/placeholder-anime.jpg"}
-                  alt={anime.title || "Anime"}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+<div className="relative w-48 h-72 flex-shrink-0 rounded-lg overflow-hidden shadow-2xl hidden md:block">
+                  <Image
+                    src={anime.poster || "/placeholder-anime.jpg"}
+                    alt={anime.title || "Anime"}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 192px"
+                    className="object-cover"
+                  />
+                </div>
 
               <div className="flex-1">
                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
@@ -213,9 +216,9 @@ export default function AnimeDetailPage({
                   ))}
                 </div>
 
-                {anime.synopsis && (
-                  <p className="text-gray-300 text-sm line-clamp-3 mb-4">
-                    {anime.synopsis}
+                {formatSynopsis(anime.synopsis) && (
+                  <p className="text-gray-300 text-sm line-clamp-3 mb-4 whitespace-pre-line">
+                    {formatSynopsis(anime.synopsis)}
                   </p>
                 )}
 

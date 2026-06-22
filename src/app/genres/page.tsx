@@ -2,7 +2,6 @@
 
 import { mockGenreData } from "@/mocks/genre.mock";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import {
   Activity,
@@ -48,40 +47,44 @@ const genreIcons: Record<string, React.ComponentType<any>> = {
 };
 
 const genreColors: Record<string, string> = {
-  Action: "from-red-600 to-red-800",
-  Adventure: "from-green-600 to-green-800",
-  Comedy: "from-yellow-500 to-yellow-700",
-  Drama: "from-purple-600 to-purple-800",
-  Fantasy: "from-indigo-600 to-indigo-800",
-  "Sci-Fi": "from-cyan-600 to-cyan-800",
-  "Slice of Life": "from-pink-400 to-pink-600",
-  Sports: "from-orange-500 to-orange-700",
-  Supernatural: "from-violet-600 to-violet-800",
-  Thrimester: "from-gray-600 to-gray-800",
-  Romance: "from-pink-600 to-pink-800",
-  Mystery: "from-slate-600 to-slate-800",
-  Horror: "from-red-900 to-black",
-  Mecha: "from-gray-500 to-gray-700",
-  Music: "from-amber-500 to-amber-700",
-  Psychological: "from-zinc-600 to-zinc-800",
+  Action: "from-rose-500/80 to-rose-700/80",
+  Adventure: "from-emerald-500/80 to-emerald-700/80",
+  Comedy: "from-amber-400/80 to-amber-600/80",
+  Drama: "from-purple-500/80 to-purple-700/80",
+  Fantasy: "from-indigo-500/80 to-indigo-700/80",
+  "Sci-Fi": "from-cyan-500/80 to-cyan-700/80",
+  "Slice of Life": "from-pink-400/80 to-pink-600/80",
+  Sports: "from-orange-500/80 to-orange-700/80",
+  Supernatural: "from-violet-500/80 to-violet-700/80",
+  Thriller: "from-slate-500/80 to-slate-700/80",
+  Romance: "from-pink-500/80 to-rose-600/80",
+  Mystery: "from-slate-500/80 to-zinc-700/80",
+  Horror: "from-red-900/80 to-black/80",
+  Mecha: "from-slate-500/80 to-slate-700/80",
+  Music: "from-amber-500/80 to-amber-700/80",
+  Psychological: "from-zinc-600/80 to-zinc-800/80",
 };
 
 export default function GenresPage() {
   return (
-    <div className="container px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Genres</h1>
-        <p className="text-gray-400">Browse anime by genre</p>
+    <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Genres</h1>
+        <p className="text-sm text-muted-foreground mt-1">Browse anime by genre</p>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
         {mockGenreData.map((genre) => {
           const Icon = genreIcons[genre] || Film;
-          const colorClass = genreColors[genre] || "from-blue-600 to-blue-800";
+          const colorClass = genreColors[genre] || "from-blue-500/80 to-blue-700/80";
           return (
-            <Link key={genre} href={`/genres/${encodeURIComponent(genre.toLowerCase())}`}>
-              <Card className={`overflow-hidden border-none bg-gradient-to-br ${colorClass} hover:scale-105 transition-transform duration-300 cursor-pointer`}>
-                <CardContent className="p-4 flex flex-col items-center justify-center text-center min-h-[120px]">
-                  <Icon className="w-8 h-8 text-white mb-2" />
+            <Link
+              key={genre}
+              href={`/genres/${encodeURIComponent(genre.toLowerCase())}`}
+              className="group"
+            >
+              <Card className={`overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${colorClass} hover:scale-[1.03] hover:shadow-xl hover:shadow-primary/20 transition-all duration-300`}>
+                <CardContent className="p-4 sm:p-5 flex flex-col items-center justify-center text-center min-h-[120px]">
+                  <Icon className="w-7 h-7 text-white mb-2 group-hover:scale-110 transition-transform" />
                   <span className="text-sm font-semibold text-white">{genre}</span>
                 </CardContent>
               </Card>

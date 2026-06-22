@@ -23,6 +23,9 @@ const DAYS_OF_WEEK = [
 
 export default function SchedulePage() {
   const { data: scheduleData, isLoading, error, refetch } = useSchedule();
+  const today = new Date().getDay();
+  const todayName = DAYS_OF_WEEK[today === 0 ? 6 : today - 1];
+  const [selectedDay, setSelectedDay] = useState(todayName);
 
   const dayMap = useMemo(() => {
     const map: Record<string, { title: string; slug: string; poster: string }[]> = {};
@@ -38,13 +41,9 @@ export default function SchedulePage() {
     return map;
   }, [scheduleData]);
 
-  const today = new Date().getDay();
-  const todayName = DAYS_OF_WEEK[today === 0 ? 6 : today - 1];
-  const [selectedDay, setSelectedDay] = useState(todayName);
-
   if (error) {
     return (
-      <div className="container px-4 py-8">
+      <div className="container px-4 py-8 sm:px-6 lg:px-8">
         <EmptyState
           title="Failed to Load Schedule"
           description="There was an error loading the schedule. Please try again."
@@ -59,61 +58,75 @@ export default function SchedulePage() {
   }
 
   return (
-    <div className="container px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Anime Schedule</h1>
-        <p className="text-gray-400">Check when your favorite anime episodes air</p>
+    <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Anime Schedule</h1>
+        <p className="text-sm text-muted-foreground mt-1">Check when your favorite anime episodes air</p>
       </div>
 
       <Tabs value={selectedDay} onValueChange={setSelectedDay}>
-        <TabsList className="w-full justify-start overflow-x-auto mb-6 bg-card">
-          {DAYS_OF_WEEK.map((day) => (
-            <TabsTrigger
-              key={day}
-              value={day}
-              className="data-[state=active]:bg-primary data-[state=active]:text-white"
-            >
-              {day}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <div className="-mx-4 sm:mx-0 mb-6 overflow-x-auto">
+          <TabsList className="inline-flex w-auto min-w-full sm:grid sm:grid-cols-7 gap-1 px-4 sm:px-1 h-auto p-1 rounded-2xl bg-white/5 border border-white/10">
+            {DAYS_OF_WEEK.map((day) => {
+              const isToday = day === todayName;
+              return (
+                <TabsTrigger
+                  key={day}
+                  value={day}
+                  className="shrink-0 sm:shrink rounded-xl px-4 py-2 text-sm data-[state=active]:bg-primary data-[state=active]:text-white text-white/60"
+                >
+                  {isToday && (
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
+                  )}
+                  {day}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+        </div>
 
         {DAYS_OF_WEEK.map((day) => (
-          <TabsContent key={day} value={day}>
+          <TabsContent key={day} value={day} className="mt-0">
             {isLoading ? (
               <ScheduleSkeleton />
             ) : dayMap[day] && dayMap[day].length > 0 ? (
-              <div className="space-y-4">
-                {dayMap[day].map((item, index) => (
-                  <Card key={index} className="p-4 bg-card border-none hover:ring-2 hover:ring-primary transition-all">
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-16 h-20 flex-shrink-0 rounded-md overflow-hidden">
-                        <Image
-                          src={item.poster}
-                          alt={item.title}
-                          fill
-                          className="object-cover"
-                          sizes="64px"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <Link href={`/anime/${item.slug}`}>
-                          <h3 className="font-semibold text-white mb-1 hover:text-primary transition-colors">{item.title}</h3>
-                        </Link>
-                        <div className="flex items-center gap-2 text-sm text-gray-400">
-                          <Clock className="w-3 h-3" />
-                          <span>{day}</span>
+              <div className="space-y-3">
+                {dayMap[day].map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/anime/${item.slug}`}
+                    className="block group"
+                  >
+                    <Card className="p-3 sm:p-4 bg-white/5 border-white/10 hover:bg-white/10 hover:border-primary/40 rounded-2xl transition-all">
+                      <div className="flex items-center gap-3 sm:gap-4">
+                        <div className="relative w-14 h-20 sm:w-16 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden">
+                          <Image
+                            src={item.poster}
+                            alt={item.title}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            sizes="64px"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-sm sm:text-base text-white line-clamp-2 group-hover:text-primary transition-colors">
+                            {item.title}
+                          </h3>
+                          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
+                            <Clock className="w-3 h-3" />
+                            <span>{day}</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </Card>
+                    </Card>
+                  </Link>
                 ))}
               </div>
             ) : (
               <EmptyState
                 title="No Scheduled Anime"
                 description={`No anime scheduled for ${day}`}
-                icon={<Calendar className="w-16 h-16 text-gray-600 mb-4" />}
+                icon={<Calendar className="w-16 h-16 text-muted-foreground/40 mb-4" />}
               />
             )}
           </TabsContent>

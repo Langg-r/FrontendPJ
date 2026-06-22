@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Calendar, History, Bookmark, Heart } from "lucide-react";
+import { Home, Calendar, History, Heart, Grid } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants";
 
@@ -21,9 +21,9 @@ export function MobileNav() {
       icon: Calendar,
     },
     {
-      name: "Bookmark",
+      name: "Favorites",
       href: ROUTES.SUBSCRIBED,
-      icon: Bookmark,
+      icon: Heart,
     },
     {
       name: "History",
@@ -31,15 +31,15 @@ export function MobileNav() {
       icon: History,
     },
     {
-      name: "Love",
-      href: ROUTES.SUBSCRIBED,
-      icon: Heart,
+      name: "Anime",
+      href: ROUTES.UNLIMITED,
+      icon: Grid,
     },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-gray-800">
-      <div className="flex h-16 items-center justify-around px-4">
+    <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 lg:hidden pb-[env(safe-area-inset-bottom)]">
+      <div className="flex items-center gap-1 px-2 py-2 rounded-2xl bg-sidebar/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -47,11 +47,13 @@ export function MobileNav() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-1 text-xs font-medium transition-colors",
-                isActive ? "text-primary" : "text-gray-400 hover:text-white"
+                "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-all duration-200 min-w-[56px]",
+                isActive
+                  ? "bg-primary text-white shadow-lg shadow-primary/30"
+                  : "text-white/60 hover:text-white"
               )}
             >
-              <item.icon className={cn("w-5 h-5", isActive && "fill-primary text-primary")} />
+              <item.icon className={cn("w-5 h-5", isActive && "fill-white/20")} />
               {item.name}
             </Link>
           );

@@ -34,7 +34,7 @@ export default function GenreDetailPage({
 
   if (error) {
     return (
-      <div className="container px-4 py-8">
+      <div className="container px-4 py-8 sm:px-6 lg:px-8">
         <EmptyState
           title="Failed to Load Anime"
           description="There was an error loading anime for this genre. Please try again."
@@ -49,26 +49,29 @@ export default function GenreDetailPage({
   }
 
   return (
-    <div className="container px-4 py-8">
-      <div className="mb-8">
-        <Link
-          href="/genres"
-          className="text-primary hover:underline flex items-center gap-2 mb-4"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Genres
-        </Link>
-        <div className="flex items-center gap-3 mb-2">
-          <h1 className="text-3xl font-bold text-white">{genreName}</h1>
-          <Badge className="bg-primary">{filteredAnime?.length || 0} Anime</Badge>
+    <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <Link
+        href="/genres"
+        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-4"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back to Genres
+      </Link>
+
+      <div className="mb-6">
+        <div className="flex items-center gap-3 mb-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{genreName}</h1>
+          <Badge className="rounded-full bg-primary/20 text-primary border border-primary/30">
+            {filteredAnime?.length || 0} anime
+          </Badge>
         </div>
-        <p className="text-gray-400">Browse {genreName.toLowerCase()} anime</p>
+        <p className="text-sm text-muted-foreground">Browse {genreName.toLowerCase()} anime</p>
       </div>
 
       {isLoading ? (
         <GridSkeleton count={12} />
       ) : filteredAnime && filteredAnime.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
           {filteredAnime.map((anime) => (
             <AnimeCard key={anime.animeId} anime={anime} />
           ))}

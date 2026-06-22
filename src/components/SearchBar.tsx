@@ -1,19 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useSearchStore } from "@/store/searchStore";
-import { useDebounce } from "@/hooks/useDebounce";
 
 export function SearchBar() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const { searchHistory, trendingSearches, addSearchTerm } = useSearchStore();
-  const debouncedQuery = useDebounce(query, 300);
 
   const handleSearch = (term: string) => {
     if (term.trim()) {

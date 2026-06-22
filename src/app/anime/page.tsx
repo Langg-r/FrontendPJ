@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useUnlimitedAnime } from "@/hooks/useAnimeQueries";
 import { AnimeCard } from "@/components/AnimeCard";
 import { GridSkeleton } from "@/components/Skeletons";
@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 export default function UnlimitedAnimePage() {
   const { data: animeList, isLoading, error, refetch } = useUnlimitedAnime();
@@ -34,9 +34,7 @@ export default function UnlimitedAnimePage() {
     }
 
     if (filterStatus !== "all") {
-      filtered = filtered.filter(
-        (anime) => anime.status === filterStatus
-      );
+      filtered = filtered.filter((anime) => anime.status === filterStatus);
     }
 
     filtered.sort((a, b) => {
@@ -44,15 +42,11 @@ export default function UnlimitedAnimePage() {
         return (a.title || "").localeCompare(b.title || "");
       } else if (sortBy === "score") {
         return parseFloat(b.score || "0") - parseFloat(a.score || "0");
-      } else if (sortBy === "recent") {
-        // Sort by lastReleaseDate (string 'DD Mon') or latestReleaseDate (string 'DD Mon')
+      } else {
         const dateA = a.lastReleaseDate || a.latestReleaseDate || "";
         const dateB = b.lastReleaseDate || b.latestReleaseDate || "";
-
-        // Basic string comparison for now, can be improved with date parsing if needed
         return dateB.localeCompare(dateA);
       }
-      return 0;
     });
 
     return filtered;
@@ -60,7 +54,7 @@ export default function UnlimitedAnimePage() {
 
   if (error) {
     return (
-      <div className="container px-4 py-8">
+      <div className="container px-4 py-8 sm:px-6 lg:px-8">
         <EmptyState
           title="Failed to Load Anime"
           description="There was an error loading the anime list. Please try again."
@@ -74,31 +68,41 @@ export default function UnlimitedAnimePage() {
     );
   }
 
+  const hasFilters = !!searchQuery || filterStatus !== "all";
+
   return (
-    <div className="container px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">All Anime</h1>
-        <p className="text-gray-400">Browse and discover anime</p>
+    <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">All Anime</h1>
+        <p className="text-sm text-muted-foreground mt-1">Browse and discover anime</p>
       </div>
 
-      <div className="mb-6 space-y-4">
+      <div className="mb-6 space-y-3">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             type="text"
             placeholder="Search anime..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-card border-gray-700 text-white placeholder:text-gray-500 focus:border-primary"
+            className="pl-10 pr-10 h-11 rounded-xl bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-primary/60 focus:bg-white/10"
           />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-white/10 flex items-center justify-center text-muted-foreground"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           <Select value={sortBy} onValueChange={(value) => setSortBy(value as any)}>
-            <SelectTrigger className="w-[180px] bg-card border-gray-700 text-white">
+            <SelectTrigger className="h-10 rounded-xl bg-white/5 border-white/10 text-white">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className="bg-card border-gray-700">
+            <SelectContent className="bg-card border-white/10">
               <SelectItem value="recent">Most Recent</SelectItem>
               <SelectItem value="title">Title (A-Z)</SelectItem>
               <SelectItem value="score">Highest Score</SelectItem>
@@ -106,22 +110,17 @@ export default function UnlimitedAnimePage() {
           </Select>
 
           <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value as any)}>
-            <SelectTrigger className="w-[180px] bg-card border-gray-700 text-white">
+            <SelectTrigger className="h-10 rounded-xl bg-white/5 border-white/10 text-white">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
-            <SelectContent className="bg-card border-gray-700">
+            <SelectContent className="bg-card border-white/10">
               <SelectItem value="all">All Status</SelectItem>
               <SelectItem value="Ongoing">Ongoing</SelectItem>
               <SelectItem value="Completed">Completed</SelectItem>
             </SelectContent>
           </Select>
-        </div>
 
-        {(searchQuery || filterStatus !== "all") && (
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-400">
-              {filteredAndSortedAnime.length} results
-            </span>
+          {hasFilters && (
             <Button
               variant="ghost"
               size="sm"
@@ -129,18 +128,25 @@ export default function UnlimitedAnimePage() {
                 setSearchQuery("");
                 setFilterStatus("all");
               }}
-              className="text-primary hover:text-primary/80"
+              className="h-10 rounded-xl text-white/70 hover:text-white hover:bg-white/10"
             >
-              Clear Filters
+              <X className="w-4 h-4 mr-1" />
+              Clear
             </Button>
-          </div>
+          )}
+        </div>
+
+        {hasFilters && (
+          <p className="text-xs text-muted-foreground">
+            {filteredAndSortedAnime.length} result{filteredAndSortedAnime.length === 1 ? "" : "s"}
+          </p>
         )}
       </div>
 
       {isLoading ? (
         <GridSkeleton count={18} />
       ) : filteredAndSortedAnime.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
           {filteredAndSortedAnime.map((anime) => (
             <AnimeCard key={anime.animeId} anime={anime} />
           ))}

@@ -73,9 +73,9 @@ export const useStreamingServer = (serverId: string) => {
       const response = await animeService.getServer(serverId);
       return response.result.data.url;
     },
-    enabled: !!serverId,
+    enabled: !!serverId && serverId !== "default",
     staleTime: 5 * 60 * 1000,
-    retry: 2,
+    retry: 0,
   });
 };
 
