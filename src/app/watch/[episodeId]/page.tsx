@@ -483,7 +483,7 @@ export default function WatchPage({
                       {group.servers.map((server) => (
                         <Button
                           key={server.id}
-                          variant={currentServerId === server.id ? "default" : "outline"}
+                          variant={currentServerId === server.id ? "default" : "noShadow"}
                           size="sm"
                           onClick={() => handleServerChange(server.id)}
                           className={
