@@ -284,7 +284,7 @@ export default function AnimeDetailPage({
             </Button>
             <div className="flex gap-1 border border-border rounded-md">
               <Button
-                variant={episodeView === "grid" ? "default" : "ghost"}
+                variant={episodeView === "grid" ? "default" : "noShadow"}
                 size="sm"
                 onClick={() => setEpisodeView("grid")}
                 className={episodeView === "grid" ? "bg-primary hover:bg-primary/90" : ""}
@@ -292,7 +292,7 @@ export default function AnimeDetailPage({
                 <Grid className="w-4 h-4" />
               </Button>
               <Button
-                variant={episodeView === "list" ? "default" : "ghost"}
+                variant={episodeView === "list" ? "default" : "noShadow"}
                 size="sm"
                 onClick={() => setEpisodeView("list")}
                 className={episodeView === "list" ? "bg-primary hover:bg-primary/90" : ""}
