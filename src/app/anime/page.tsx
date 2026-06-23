@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useUnlimitedAnime } from "@/hooks/useAnimeQueries";
-import { AnimeCard } from "@/components/AnimeCard";
+import { SimpleAnimeCard } from "@/components/SimpleAnimeCard";
 import { GridSkeleton } from "@/components/Skeletons";
 import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ export default function UnlimitedAnimePage() {
   return (
     <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">All Anime</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">All Anime</h1>
         <p className="text-sm text-muted-foreground mt-1">Browse and discover anime</p>
       </div>
 
@@ -85,7 +85,7 @@ export default function UnlimitedAnimePage() {
             placeholder="Search anime..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 pr-10 h-11 rounded-xl bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-primary/60 focus:bg-white/10"
+            className="pl-10 pr-10 h-11 rounded-xl bg-secondary-background border-border text-foreground placeholder:text-foreground/40 focus:border-primary/60 focus:bg-white/10"
           />
           {searchQuery && (
             <button
@@ -99,10 +99,10 @@ export default function UnlimitedAnimePage() {
 
         <div className="flex flex-wrap gap-2">
           <Select value={sortBy} onValueChange={(value) => setSortBy(value as any)}>
-            <SelectTrigger className="h-10 rounded-xl bg-white/5 border-white/10 text-white">
+            <SelectTrigger className="h-10 rounded-xl bg-secondary-background border-border text-foreground">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className="bg-card border-white/10">
+            <SelectContent className="bg-secondary-background border-border">
               <SelectItem value="recent">Most Recent</SelectItem>
               <SelectItem value="title">Title (A-Z)</SelectItem>
               <SelectItem value="score">Highest Score</SelectItem>
@@ -110,10 +110,10 @@ export default function UnlimitedAnimePage() {
           </Select>
 
           <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value as any)}>
-            <SelectTrigger className="h-10 rounded-xl bg-white/5 border-white/10 text-white">
+            <SelectTrigger className="h-10 rounded-xl bg-secondary-background border-border text-foreground">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
-            <SelectContent className="bg-card border-white/10">
+            <SelectContent className="bg-secondary-background border-border">
               <SelectItem value="all">All Status</SelectItem>
               <SelectItem value="Ongoing">Ongoing</SelectItem>
               <SelectItem value="Completed">Completed</SelectItem>
@@ -122,13 +122,13 @@ export default function UnlimitedAnimePage() {
 
           {hasFilters && (
             <Button
-              variant="ghost"
+              variant="noShadow"
               size="sm"
               onClick={() => {
                 setSearchQuery("");
                 setFilterStatus("all");
               }}
-              className="h-10 rounded-xl text-white/70 hover:text-white hover:bg-white/10"
+              className="h-10 rounded-xl text-foreground/70 hover:text-foreground hover:bg-white/10"
             >
               <X className="w-4 h-4 mr-1" />
               Clear
@@ -148,7 +148,7 @@ export default function UnlimitedAnimePage() {
       ) : filteredAndSortedAnime.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
           {filteredAndSortedAnime.map((anime) => (
-            <AnimeCard key={anime.animeId} anime={anime} />
+            <SimpleAnimeCard key={anime.animeId} anime={anime} />
           ))}
         </div>
       ) : (

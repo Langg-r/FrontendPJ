@@ -62,7 +62,7 @@ export default function SearchPage({
       </Link>
 
       <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
           Search Results
         </h1>
         <p className="text-sm text-muted-foreground mt-1 line-clamp-1">

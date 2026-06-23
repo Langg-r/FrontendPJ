@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="500" fill="oklch(78% 0.18 85)"/>
+  <rect x="0" y="0" width="1200" height="500" fill="none" stroke="oklch(15% 0 0)" stroke-width="8"/>
+  <text x="600" y="240" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="700" fill="oklch(15% 0 0)">No Banner</text>
+  <text x="600" y="290" text-anchor="middle" font-family="sans-serif" font-size="20" fill="oklch(15% 0 0)">Anime Banner</text>
+</svg>

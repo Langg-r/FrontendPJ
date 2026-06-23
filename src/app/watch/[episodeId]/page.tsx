@@ -297,11 +297,11 @@ export default function WatchPage({
   if (episodeLoading || animeLoading || streamingUrlLoading) {
     return (
       <div className="space-y-4 p-4">
-        <Skeleton className="aspect-video w-full bg-gray-800 rounded-lg" />
-        <Skeleton className="h-8 w-64 bg-gray-800" />
+        <Skeleton className="aspect-video w-full bg-foreground/15 rounded-lg" />
+        <Skeleton className="h-8 w-64 bg-foreground/15" />
         <div className="flex gap-2">
-          <Skeleton className="h-10 w-24 bg-gray-800" />
-          <Skeleton className="h-10 w-24 bg-gray-800" />
+          <Skeleton className="h-10 w-24 bg-foreground/15" />
+          <Skeleton className="h-10 w-24 bg-foreground/15" />
         </div>
       </div>
     );
@@ -311,7 +311,7 @@ export default function WatchPage({
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] p-4 text-center">
         <AlertCircle className="w-16 h-16 text-gray-600 mb-4" />
-        <h1 className="text-2xl font-bold text-white mb-2">Episode Not Found</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-2">Episode Not Found</h1>
         <p className="text-gray-400 mb-6">The episode you're looking for doesn't exist.</p>
         <Link href={animeSlug ? `/anime/${animeSlug}` : "/"} passHref>
           <Button className="bg-primary hover:bg-primary/90">
@@ -330,14 +330,14 @@ export default function WatchPage({
             {error ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <AlertCircle className="w-16 h-16 text-red-500 mb-4" />
-                <p className="text-white text-lg mb-4">{error}</p>
+                <p className="text-foreground text-lg mb-4">{error}</p>
                 <Button onClick={() => setError(null)} className="bg-primary hover:bg-primary/90">
                   Try Again
                 </Button>
               </div>
             ) : !rawSrc ? (
               <div className="absolute inset-0 flex items-center justify-center">
-                <p className="text-white/60">Select a server to start playback</p>
+                <p className="text-foreground/60">Select a server to start playback</p>
               </div>
             ) : isDirectVideo ? (
               isHls ? (
@@ -396,8 +396,8 @@ export default function WatchPage({
 
             {isDirectVideo && isCompleted && nextEpisode && playerSettings.autoNext && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/80">
-                <Card className="p-6 bg-card border-gray-700 text-center">
-                  <h3 className="text-white text-xl font-bold mb-2">Next Episode Starting...</h3>
+                <Card className="p-6 bg-secondary-background border-border text-center">
+                  <h3 className="text-foreground text-xl font-bold mb-2">Next Episode Starting...</h3>
                   <p className="text-gray-400 mb-4">
                     Episode {nextEpisode.episodeNumber}: {nextEpisode.title}
                   </p>
@@ -446,9 +446,9 @@ export default function WatchPage({
                 <span>/</span>
               </>
             )}
-            <span className="text-white">Episode {currentEpisodeNumber}</span>
+            <span className="text-foreground">Episode {currentEpisodeNumber}</span>
           </div>
-          <h1 className="text-2xl font-bold text-white mb-2">
+          <h1 className="text-2xl font-bold text-foreground mb-2">
             {currentEpisode.title || `Episode ${currentEpisodeNumber}`}
           </h1>
           {currentEpisode.releaseTime && (
@@ -457,8 +457,8 @@ export default function WatchPage({
         </div>
 
         {serverGroups.length > 0 ? (
-          <Card className="p-4 bg-card border-none">
-            <h3 className="text-white font-semibold mb-3">Servers</h3>
+          <Card className="p-4 bg-secondary-background border-2 border-border">
+            <h3 className="text-foreground font-semibold mb-3">Servers</h3>
             <div className="space-y-3">
               {serverGroups.map((group) => {
                 const isCurrentQuality = group.servers.some((s) => s.id === currentServerId);
@@ -469,8 +469,8 @@ export default function WatchPage({
                         className={
                           "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold " +
                           (isCurrentQuality
-                            ? "bg-primary text-white"
-                            : "bg-white/10 text-white/70")
+                            ? "bg-primary text-foreground"
+                            : "bg-secondary-background text-foreground/70 hover:bg-main hover:text-main-foreground")
                         }
                       >
                         {group.quality}
@@ -488,8 +488,8 @@ export default function WatchPage({
                           onClick={() => handleServerChange(server.id)}
                           className={
                             currentServerId === server.id
-                              ? "bg-primary hover:bg-primary/90 text-white"
-                              : "border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/20"
+                              ? "bg-primary hover:bg-primary/90 text-foreground"
+                              : "border-border bg-secondary-background text-foreground/80 hover:bg-main hover:text-main-foreground hover:border-border"
                           }
                         >
                           {server.name}
@@ -502,13 +502,13 @@ export default function WatchPage({
             </div>
           </Card>
         ) : currentEpisode?.defaultStreamingUrl ? (
-          <Card className="p-4 bg-card border-none">
-            <h3 className="text-white font-semibold mb-3">Servers</h3>
+          <Card className="p-4 bg-secondary-background border-2 border-border">
+            <h3 className="text-foreground font-semibold mb-3">Servers</h3>
             <Button
               variant="default"
               size="sm"
               onClick={() => handleServerChange("default")}
-              className="bg-primary hover:bg-primary/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-foreground"
             >
               Default Server
             </Button>
@@ -516,12 +516,12 @@ export default function WatchPage({
         ) : null}
 
         {animeEpisodes.length > 0 && (
-          <Card className="p-4 bg-card border-none">
+          <Card className="p-4 bg-secondary-background border-2 border-border">
             <button
               onClick={() => setShowEpisodes((v) => !v)}
               className="flex items-center justify-between w-full text-left mb-3"
             >
-              <h3 className="text-white font-semibold flex items-center gap-2">
+              <h3 className="text-foreground font-semibold flex items-center gap-2">
                 <ListVideo className="w-5 h-5" />
                 Episodes
                 <span className="text-xs font-normal text-gray-400 ml-1">
@@ -553,10 +553,10 @@ export default function WatchPage({
                       className={
                         "group relative flex flex-col items-center justify-center rounded-xl border px-2 py-3 text-center transition-all overflow-hidden " +
                         (isCurrent
-                          ? "border-primary bg-primary/15 text-white shadow-lg shadow-primary/20"
+                          ? "border-primary bg-primary/15 text-foreground shadow-lg shadow-primary/20"
                           : watched
                             ? "border-emerald-500/30 bg-emerald-500/5 text-emerald-100 hover:bg-emerald-500/10"
-                            : "border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/20")
+                            : "border-border bg-secondary-background text-foreground/80 hover:bg-main hover:text-main-foreground hover:border-border")
                       }
                     >
                       {progressPct > 0 && progressPct < 100 && (
@@ -587,8 +587,8 @@ export default function WatchPage({
           {prevEpisode && (
             <Link href={`/watch/${prevEpisode.id}?anime=${animeSlug}`} passHref>
               <Button
-                variant="outline"
-                className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                variant="neutral"
+                className="flex-1 border-border text-foreground hover:bg-main hover:text-main-foreground"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
                 Previous Episode
@@ -598,8 +598,8 @@ export default function WatchPage({
           {nextEpisode && (
             <Link href={`/watch/${nextEpisode.id}?anime=${animeSlug}`} passHref>
               <Button
-                variant="outline"
-                className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                variant="neutral"
+                className="flex-1 border-border text-foreground hover:bg-main hover:text-main-foreground"
               >
                 Next Episode
                 <ChevronRight className="w-4 h-4 ml-2" />
@@ -608,12 +608,12 @@ export default function WatchPage({
           )}
         </div>
 
-        <Card className="p-4 bg-card border-none">
+        <Card className="p-4 bg-secondary-background border-2 border-border">
           <button
             onClick={() => setShowDownload(!showDownload)}
             className="flex items-center justify-between w-full text-left"
           >
-            <h3 className="text-white font-semibold flex items-center gap-2">
+            <h3 className="text-foreground font-semibold flex items-center gap-2">
               <Download className="w-5 h-5" />
               Download Options
             </h3>
@@ -631,7 +631,7 @@ export default function WatchPage({
                   <div className="flex flex-wrap gap-2">
                     {quality.urls.map((dl) => (
                       <a key={dl.title} href={dl.url} target="_blank" rel="noopener noreferrer">
-                        <Button type="button" size="sm" variant="outline" className="border-gray-700 text-white hover:bg-gray-800">
+                        <Button type="button" size="sm" variant="neutral" className="border-border text-foreground hover:bg-main hover:text-main-foreground">
                           {dl.title}
                         </Button>
                       </a>
@@ -644,8 +644,8 @@ export default function WatchPage({
         </Card>
 
         {animeData && (
-          <Card className="p-4 bg-card border-none">
-            <h3 className="text-white font-semibold mb-3">About this Anime</h3>
+          <Card className="p-4 bg-secondary-background border-2 border-border">
+            <h3 className="text-foreground font-semibold mb-3">About this Anime</h3>
             <div className="flex gap-4">
               {animeData.poster && (
                 <div className="relative w-24 h-36 flex-shrink-0 rounded overflow-hidden">
@@ -661,7 +661,7 @@ export default function WatchPage({
               <div className="flex-1">
                 <Link
                   href={`/anime/${animeSlug}`}
-                  className="text-lg font-bold text-white hover:text-primary mb-2 block"
+                  className="text-lg font-bold text-foreground hover:text-primary mb-2 block"
                 >
                   {animeData.title}
                 </Link>
@@ -672,7 +672,7 @@ export default function WatchPage({
                   {animeData.genreList?.slice(0, 3).map((genre) => (
                     <span
                       key={genre.genreId}
-                      className="text-xs px-2 py-1 bg-gray-800 text-gray-300 rounded"
+                      className="text-xs px-2 py-1 bg-foreground/20 text-foreground/70 rounded"
                     >
                       {genre.title}
                     </span>

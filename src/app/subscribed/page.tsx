@@ -47,16 +47,16 @@ export default function SubscribedPage() {
     <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex items-center justify-between mb-6 sm:mb-8 gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">My Favorites</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">My Favorites</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {favorites.length} anime in your favorites
           </p>
         </div>
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as any)}>
-          <SelectTrigger className="h-9 w-[160px] rounded-full bg-white/5 border-white/10 text-white">
+          <SelectTrigger className="h-9 w-[160px] rounded-full bg-secondary-background border-border text-foreground">
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
-          <SelectContent className="bg-card border-white/10">
+          <SelectContent className="bg-secondary-background border-border">
             <SelectItem value="recent">Recently Added</SelectItem>
             <SelectItem value="title">Title (A-Z)</SelectItem>
             <SelectItem value="score">Highest Score</SelectItem>

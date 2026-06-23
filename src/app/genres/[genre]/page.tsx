@@ -60,7 +60,7 @@ export default function GenreDetailPage({
 
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-1">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{genreName}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">{genreName}</h1>
           <Badge className="rounded-full bg-primary/20 text-primary border border-primary/30">
             {filteredAnime?.length || 0} anime
           </Badge>

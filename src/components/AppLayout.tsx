@@ -10,17 +10,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const hideSidebar = pathname?.startsWith("/watch") ?? false;
 
   return (
-    <div className="min-h-screen bg-background text-white flex">
+    <div className="flex min-h-screen bg-background text-foreground">
       {!hideSidebar && <DesktopSidebar />}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        <main
-          className={
-            hideSidebar
-              ? "flex-1"
-              : "pb-28 lg:pb-6 flex-1"
-          }
-        >
+        <main className={hideSidebar ? "flex-1" : "flex-1 pb-28 lg:pb-6"}>
           {children}
         </main>
       </div>

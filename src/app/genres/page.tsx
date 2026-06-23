@@ -69,7 +69,7 @@ export default function GenresPage() {
   return (
     <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Genres</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Genres</h1>
         <p className="text-sm text-muted-foreground mt-1">Browse anime by genre</p>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -82,10 +82,10 @@ export default function GenresPage() {
               href={`/genres/${encodeURIComponent(genre.toLowerCase())}`}
               className="group"
             >
-              <Card className={`overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${colorClass} hover:scale-[1.03] hover:shadow-xl hover:shadow-primary/20 transition-all duration-300`}>
+              <Card className={`overflow-hidden rounded-base border-2 border-border bg-gradient-to-br ${colorClass} hover:scale-[1.03] hover:shadow-xl hover:shadow-primary/20 transition-all duration-300`}>
                 <CardContent className="p-4 sm:p-5 flex flex-col items-center justify-center text-center min-h-[120px]">
-                  <Icon className="w-7 h-7 text-white mb-2 group-hover:scale-110 transition-transform" />
-                  <span className="text-sm font-semibold text-white">{genre}</span>
+                  <Icon className="w-7 h-7 text-foreground mb-2 group-hover:scale-110 transition-transform" />
+                  <span className="text-sm font-semibold text-foreground">{genre}</span>
                 </CardContent>
               </Card>
             </Link>

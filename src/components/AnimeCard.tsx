@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Play, Star } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Anime } from "@/types/anime";
 
 interface AnimeCardProps {
@@ -17,53 +16,52 @@ export function AnimeCard({ anime, showProgress, progress }: AnimeCardProps) {
   const slug = anime.animeId || "";
 
   return (
-    <Link href={`/anime/${slug}`}>
-      <Card className="group overflow-hidden rounded-2xl border border-white/5 bg-card/80 backdrop-blur-sm shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-        <div className="relative aspect-[2/3] overflow-hidden rounded-t-2xl">
+    <Link href={`/anime/${slug}`} className="group block">
+      <article className="nb-hover-lift flex flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow">
+        <div className="relative aspect-[2/3] overflow-hidden border-b-2 border-border">
           <Image
-            src={anime.poster || "/placeholder-anime.jpg"}
+            src={anime.poster || "/placeholder-anime.svg"}
             alt={anime.title || "Anime"}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-            <div className="rounded-full bg-primary p-4 shadow-lg shadow-primary/30">
-              <Play className="w-6 h-6 text-white fill-white" />
+          <div className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition-opacity duration-200 group-hover:bg-foreground/40 group-hover:opacity-100">
+            <div className="inline-flex size-14 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
+              <Play className="size-6 fill-current" />
             </div>
           </div>
           {anime.score && (
-            <div className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-medium text-white backdrop-blur-md">
-              <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+            <div className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-base border-2 border-border bg-main px-2 py-0.5 text-xs font-heading text-main-foreground shadow-shadow">
+              <Star className="size-3 fill-current" />
               {anime.score}
             </div>
           )}
           {anime.status && (
-            <Badge className="absolute top-2 left-2 rounded-full bg-white/10 text-white backdrop-blur-md border border-white/10">
+            <Badge className="absolute top-2 left-2" variant="neutral">
               {anime.status}
             </Badge>
           )}
           {showProgress && progress !== undefined && (
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
+            <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-foreground/30">
               <div
-                className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
+                className="h-full bg-main"
                 style={{ width: `${progress}%` }}
               />
             </div>
           )}
         </div>
-        <CardContent className="p-4">
-          <h3 className="font-semibold text-sm line-clamp-2 mb-1 text-white group-hover:text-primary transition-colors">
+        <div className="flex flex-col gap-1 p-3">
+          <h3 className="line-clamp-2 text-sm font-heading leading-tight text-foreground">
             {anime.title}
           </h3>
           {anime.episodes != null && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-foreground/60">
               {anime.episodes} Episodes
             </p>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </article>
     </Link>
   );
 }

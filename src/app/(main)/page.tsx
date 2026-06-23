@@ -9,6 +9,7 @@ import { HeroBannerSkeleton, GridSkeleton } from "@/components/Skeletons";
 import { EmptyState } from "@/components/EmptyState";
 import { useHistoryStore } from "@/store/historyStore";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { mockGenreData } from "@/mocks/genre.mock";
@@ -19,24 +20,26 @@ export default function HomePage() {
 
   if (error) {
     return (
-      <EmptyState
-        title="Failed to Load Anime"
-        description="There was an error loading the anime list. Please try again."
-        action={
-          <Button onClick={() => refetch()} className="bg-primary hover:bg-primary/90">
-            Retry
-          </Button>
-        }
-      />
+      <div className="container p-6">
+        <EmptyState
+          title="Failed to Load Anime"
+          description="There was an error loading the anime list. Please try again."
+          action={
+            <Button onClick={() => refetch()}>
+              Retry
+            </Button>
+          }
+        />
+      </div>
     );
   }
 
   const ongoingAnime = homeData?.ongoing?.animeList || [];
   const completedAnime = homeData?.completed?.animeList || [];
-  const featuredAnime = ongoingAnime[0] || completedAnime[0]; // Use first available anime for hero
+  const featuredAnime = ongoingAnime[0] || completedAnime[0];
 
   return (
-    <div className="space-y-10 sm:space-y-14 pb-4">
+    <div className="space-y-10 pb-4 sm:space-y-14">
       {isLoading ? (
         <HeroBannerSkeleton />
       ) : featuredAnime ? (
@@ -47,15 +50,21 @@ export default function HomePage() {
       ) : null}
 
       <section className="container px-4 sm:px-6 lg:px-8">
-        <h2 className="text-base sm:text-lg font-semibold text-white mb-3">Genres</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-lg font-heading tracking-tight">Genres</h2>
+        </div>
         <div className="flex flex-wrap gap-2">
           {mockGenreData.slice(0, 12).map((genre) => (
             <Link
               key={genre}
               href={`/genres/${encodeURIComponent(genre.toLowerCase())}`}
-              className="px-3.5 py-1.5 bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 rounded-full text-xs sm:text-sm text-white/80 hover:text-white transition-all"
             >
-              {genre}
+              <Badge
+                variant="neutral"
+                className="nb-press cursor-pointer px-3 py-1.5 text-xs sm:text-sm"
+              >
+                {genre}
+              </Badge>
             </Link>
           ))}
         </div>
@@ -63,13 +72,15 @@ export default function HomePage() {
 
       {history.length > 0 && (
         <section className="container px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">Continue Watching</h2>
-            <Link href="/history" className="text-sm text-primary flex items-center gap-1 hover:underline shrink-0">
-              View All <ChevronRight className="w-4 h-4" />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-heading tracking-tight sm:text-xl">Continue Watching</h2>
+            <Link href="/history">
+              <Button size="sm" variant="noShadow">
+                View All <ChevronRight className="size-4" />
+              </Button>
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {history.slice(0, 4).map((entry) => (
               <ContinueWatchingCard key={entry.animeId} history={entry} />
             ))}
@@ -78,16 +89,18 @@ export default function HomePage() {
       )}
 
       <section className="container px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">Ongoing Anime</h2>
-          <Link href="/anime?status=ongoing" className="text-sm text-primary flex items-center gap-1 hover:underline shrink-0">
-            View All <ChevronRight className="w-4 h-4" />
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-heading tracking-tight sm:text-xl">Ongoing Anime</h2>
+          <Link href="/anime?status=ongoing">
+            <Button size="sm" variant="noShadow">
+              View All <ChevronRight className="size-4" />
+            </Button>
           </Link>
         </div>
         {isLoading ? (
           <GridSkeleton count={6} />
         ) : ongoingAnime.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {ongoingAnime.slice(0, 12).map((anime) => (
               <AnimeCard key={anime.animeId} anime={anime} />
             ))}
@@ -98,16 +111,18 @@ export default function HomePage() {
       </section>
 
       <section className="container px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">Completed Anime</h2>
-          <Link href="/anime?status=completed" className="text-sm text-primary flex items-center gap-1 hover:underline shrink-0">
-            View All <ChevronRight className="w-4 h-4" />
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-heading tracking-tight sm:text-xl">Completed Anime</h2>
+          <Link href="/anime?status=completed">
+            <Button size="sm" variant="noShadow">
+              View All <ChevronRight className="size-4" />
+            </Button>
           </Link>
         </div>
         {isLoading ? (
           <GridSkeleton count={6} />
         ) : completedAnime.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {completedAnime.slice(0, 12).map((anime) => (
               <AnimeCard key={anime.animeId} anime={anime} />
             ))}
@@ -119,11 +134,11 @@ export default function HomePage() {
 
       {homeData?.recommendedAnimeList && homeData.recommendedAnimeList.length > 0 && (
         <section className="container px-4 sm:px-6 lg:px-8">
-          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-4">Recommended Anime</h2>
+          <h2 className="mb-4 text-lg font-heading tracking-tight sm:text-xl">Recommended Anime</h2>
           {isLoading ? (
             <GridSkeleton count={6} />
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               {homeData.recommendedAnimeList.slice(0, 12).map((anime) => (
                 <AnimeCard key={anime.animeId} anime={anime} />
               ))}

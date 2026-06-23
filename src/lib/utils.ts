@@ -6,18 +6,27 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatSynopsis(
-  syn: string | { paragraphs?: string[]; connections?: string[] } | null | undefined
+  text?: string | { paragraphs?: string[]; connections?: string[] } | null
 ): string {
-  if (!syn) return "";
-  if (typeof syn === "string") return syn;
-  if (Array.isArray(syn.paragraphs)) return syn.paragraphs.join("\n\n");
-  return "";
+  if (!text) return ""
+  if (typeof text === "string") {
+    return text.replace(/\s+/g, " ").trim()
+  }
+  const paragraphs = Array.isArray(text.paragraphs) ? text.paragraphs : []
+  const connections = Array.isArray(text.connections) ? text.connections : []
+  return [...paragraphs, ...connections]
+    .filter(Boolean)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .join("\n\n")
+    .trim()
 }
 
-export function isM3U8(url: string): boolean {
-  return /\.m3u8(\?|$)/i.test(url);
+export function isM3U8(url?: string | null): boolean {
+  if (!url) return false
+  return /\.m3u8($|\?)/i.test(url)
 }
 
-export function isMP4(url: string): boolean {
-  return /\.mp4(\?|$)/i.test(url);
+export function isMP4(url?: string | null): boolean {
+  if (!url) return false
+  return /\.mp4($|\?)/i.test(url)
 }

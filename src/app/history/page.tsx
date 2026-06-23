@@ -52,15 +52,15 @@ export default function HistoryPage() {
     <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex items-center justify-between mb-6 sm:mb-8 gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Watch History</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Watch History</h1>
           <p className="text-sm text-muted-foreground mt-1">{history.length} anime in your history</p>
         </div>
         <div className="flex gap-2">
           <Button
-            variant="outline"
+            variant="neutral"
             size="sm"
             onClick={() => setSortOrder(sortOrder === "recent" ? "oldest" : "recent")}
-            className="h-9 rounded-full bg-white/5 border-white/10 text-white hover:bg-white/10"
+            className="h-9 rounded-full bg-secondary-background border-border text-foreground hover:bg-white/10"
           >
             <ArrowDownUp className="w-4 h-4 mr-1.5" />
             {sortOrder === "recent" ? "Newest" : "Oldest"}
@@ -76,20 +76,20 @@ export default function HistoryPage() {
                 Clear All
               </span>
             </AlertDialogTrigger>
-            <AlertDialogContent className="bg-card border-white/10">
+            <AlertDialogContent className="bg-secondary-background border-border">
               <AlertDialogHeader>
-                <AlertDialogTitle className="text-white">Clear Watch History?</AlertDialogTitle>
+                <AlertDialogTitle className="text-foreground">Clear Watch History?</AlertDialogTitle>
                 <AlertDialogDescription className="text-muted-foreground">
                   This will remove all anime from your watch history. This action cannot be undone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="bg-white/5 border-white/10 text-white hover:bg-white/10">
+                <AlertDialogCancel className="bg-secondary-background border-border text-foreground hover:bg-white/10">
                   Cancel
                 </AlertDialogCancel>
                 <AlertDialogAction
                   onClick={clearAllHistory}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-red-600 hover:bg-red-700 text-foreground"
                 >
                   Clear History
                 </AlertDialogAction>

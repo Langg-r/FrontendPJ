@@ -2,11 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Play, Clock } from "lucide-react";
-import { WatchHistory } from "@/types/history";
 import { Progress } from "@/components/ui/progress";
+import { WatchHistory } from "@/types/history";
 
 interface ContinueWatchingCardProps {
   history: WatchHistory;
@@ -16,50 +14,40 @@ export function ContinueWatchingCard({ history }: ContinueWatchingCardProps) {
   const progressPercentage = history.duration > 0 ? (history.progress / history.duration) * 100 : 0;
 
   return (
-    <Link href={`/watch/${history.episodeId}?anime=${history.animeId}`}>
-      <Card className="group overflow-hidden border-none bg-card hover:ring-2 hover:ring-primary transition-all duration-300 cursor-pointer">
-        <div className="relative aspect-video overflow-hidden">
+    <Link href={`/watch/${history.episodeId}?anime=${history.animeId}`} className="group block">
+      <article className="nb-hover-lift flex flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow">
+        <div className="relative aspect-video overflow-hidden border-b-2 border-border">
           <Image
-            src={history.poster || "/placeholder-anime.jpg"}
+            src={history.poster || "/placeholder-anime.svg"}
             alt={history.title}
             fill
-            className="object-cover group-hover:scale-110 transition-transform duration-300"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="bg-primary/90 rounded-full p-4">
-              <Play className="w-8 h-8 text-white fill-white" />
-            </div>
+          <div className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition-opacity group-hover:bg-foreground/40 group-hover:opacity-100">
+            <span className="inline-flex size-14 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
+              <Play className="size-6 fill-current" />
+            </span>
           </div>
-          <div className="absolute bottom-0 left-0 right-0">
-            <Progress value={progressPercentage} className="h-1 rounded-none" />
+          <div className="absolute bottom-0 left-0 right-0 px-2 pb-2">
+            <Progress value={progressPercentage} className="h-2" />
           </div>
         </div>
-        <CardContent className="p-4">
-          <h3 className="font-semibold text-white line-clamp-1 mb-1">
+        <div className="flex flex-col gap-1 p-3">
+          <h3 className="line-clamp-1 text-sm font-heading text-foreground">
             {history.title}
           </h3>
-          <p className="text-sm text-gray-400 mb-2">
+          <p className="text-xs text-foreground/60">
             Episode {history.episodeNumber}
           </p>
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-500 flex items-center gap-1">
-              <Clock className="w-3 h-3" />
+          <div className="mt-1 flex items-center justify-between">
+            <span className="flex items-center gap-1 text-xs text-foreground/60">
+              <Clock className="size-3" />
               {Math.floor(progressPercentage)}% watched
             </span>
-            <Button
-              size="sm"
-              className="bg-primary hover:bg-primary/90 text-white"
-              onClick={(e) => {
-                e.preventDefault();
-              }}
-            >
-              Continue
-            </Button>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </article>
     </Link>
   );
 }
