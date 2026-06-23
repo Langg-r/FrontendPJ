@@ -18,7 +18,7 @@ export interface Anime {
   releaseTime?: string;
   alternativeTitle?: string;
   banner?: string;
-  synopsis?: string;
+  synopsis?: string | { paragraphs?: string[]; connections?: string[] };
   genres?: string[];
   studio?: string;
   type?: string;

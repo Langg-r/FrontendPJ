@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +8,90 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing
 /coverage
+*.lcov
+.nyc_output
 
-# next.js
+# Next.js
 /.next/
 /out/
 
-# production
+# Production
 /build
+/dist
 
-# misc
+# Turbo
+/.turbo
+
+# Vercel
+.vercel
+.vercel-insights
+
+# Build artifacts
+*.tsbuildinfo
+next-env.d.ts
+
+# Misc
 .DS_Store
 *.pem
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# debug
+# Debug / logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+build.log
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# Environment files (commit .env.example instead)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
 
-# vercel
-.vercel
+# Editor / IDE
+.idea/
+.vscode/*
+!.vscode/settings.json.example
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
 
-# typescript
+# OS
+.Trash-*
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+
+# TypeScript
 *.tsbuildinfo
-next-env.d.ts
+*.js.map
+*.d.ts.map
+dist/
+
+# Test
+junit.xml
+test-results/
+playwright-report/
+playwright/.cache/
+cypress/videos/
+cypress/screenshots/
+
+# Dependency directories
+.pnp.*
+
+# Vercel/Next.js specific
+/.next/cache
+/.next/standalone
+/.next/static

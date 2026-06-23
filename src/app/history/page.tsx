@@ -1,11 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useHistoryStore } from "@/store/historyStore";
 import { ContinueWatchingCard } from "@/components/ContinueWatchingCard";
 import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";
-import { History, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { History, Trash2, ArrowDownUp } from "lucide-react";
 import Link from "next/link";
 import {
   AlertDialog,
@@ -23,11 +23,9 @@ export default function HistoryPage() {
   const { history, removeHistory } = useHistoryStore();
   const [sortOrder, setSortOrder] = useState<"recent" | "oldest">("recent");
 
-  const sortedHistory = [...history].sort((a, b) => {
-    return sortOrder === "recent" 
-      ? b.watchedAt - a.watchedAt 
-      : a.watchedAt - b.watchedAt;
-  });
+  const sortedHistory = [...history].sort((a, b) =>
+    sortOrder === "recent" ? b.watchedAt - a.watchedAt : a.watchedAt - b.watchedAt
+  );
 
   const clearAllHistory = () => {
     history.forEach((entry) => removeHistory(entry.animeId));
@@ -35,14 +33,14 @@ export default function HistoryPage() {
 
   if (history.length === 0) {
     return (
-      <div className="container px-4 py-8">
+      <div className="container px-4 py-8 sm:px-6 lg:px-8">
         <EmptyState
           title="No Watch History"
           description="Your watch history will appear here when you start watching anime."
-          icon={<History className="w-16 h-16 text-gray-600 mb-4" />}
+          icon={<History className="w-16 h-16 text-muted-foreground/40 mb-4" />}
           action={
             <Link href="/" passHref>
-              <Button className="bg-primary hover:bg-primary/90">Browse Anime</Button>
+              <Button className="bg-primary hover:bg-primary/90 rounded-full">Browse Anime</Button>
             </Link>
           }
         />
@@ -51,46 +49,47 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="container px-4 py-8">
-      <div className="flex items-center justify-between mb-8">
+    <div className="container px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="flex items-center justify-between mb-6 sm:mb-8 gap-3 flex-wrap">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Watch History</h1>
-          <p className="text-gray-400">{history.length} anime in your history</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Watch History</h1>
+          <p className="text-sm text-muted-foreground mt-1">{history.length} anime in your history</p>
         </div>
         <div className="flex gap-2">
           <Button
-            variant="outline"
+            variant="neutral"
             size="sm"
             onClick={() => setSortOrder(sortOrder === "recent" ? "oldest" : "recent")}
-            className="border-gray-700 text-white hover:bg-gray-800"
+            className="h-9 rounded-full bg-secondary-background border-border text-foreground hover:bg-white/10"
           >
-            {sortOrder === "recent" ? "Most Recent" : "Oldest First"}
+            <ArrowDownUp className="w-4 h-4 mr-1.5" />
+            {sortOrder === "recent" ? "Newest" : "Oldest"}
           </Button>
           <AlertDialog>
             <AlertDialogTrigger>
               <span
                 role="button"
                 tabIndex={0}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent bg-destructive/10 text-destructive hover:bg-destructive/20 h-7 text-[0.8rem] px-2.5 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 h-9 px-3.5 text-sm font-medium transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
                 Clear All
               </span>
             </AlertDialogTrigger>
-            <AlertDialogContent className="bg-card border-gray-700">
+            <AlertDialogContent className="bg-secondary-background border-border">
               <AlertDialogHeader>
-                <AlertDialogTitle className="text-white">Clear Watch History?</AlertDialogTitle>
-                <AlertDialogDescription className="text-gray-400">
+                <AlertDialogTitle className="text-foreground">Clear Watch History?</AlertDialogTitle>
+                <AlertDialogDescription className="text-muted-foreground">
                   This will remove all anime from your watch history. This action cannot be undone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="bg-gray-800 text-white border-gray-700">
+                <AlertDialogCancel className="bg-secondary-background border-border text-foreground hover:bg-white/10">
                   Cancel
                 </AlertDialogCancel>
                 <AlertDialogAction
                   onClick={clearAllHistory}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-red-600 hover:bg-red-700 text-foreground"
                 >
                   Clear History
                 </AlertDialogAction>
@@ -100,7 +99,7 @@ export default function HistoryPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
         {sortedHistory.map((entry) => (
           <ContinueWatchingCard key={entry.animeId} history={entry} />
         ))}

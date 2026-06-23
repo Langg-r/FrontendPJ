@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { EpisodeCard } from "@/components/EpisodeCard";
 import { AnimeCardSkeleton } from "@/components/Skeletons";
 import { EmptyState } from "@/components/EmptyState";
+import { formatSynopsis } from "@/lib/utils";
 import {
   Play,
   Star,
@@ -135,9 +136,9 @@ export default function AnimeDetailPage({
   if (isLoading || !anime) {
     return (
       <div className="space-y-8">
-        <div className="relative w-full h-[60vh] bg-gray-800 animate-pulse" />
+        <div className="relative w-full h-[60vh] bg-foreground/15 animate-pulse" />
         <div className="container px-4 space-y-6">
-          <div className="h-8 w-64 bg-gray-800 rounded animate-pulse" />
+          <div className="h-8 w-64 bg-foreground/15 rounded animate-pulse" />
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <AnimeCardSkeleton key={i} />
@@ -154,29 +155,31 @@ export default function AnimeDetailPage({
     <div className="space-y-8 pb-8">
       <div className="relative w-full h-[60vh] min-h-[400px] overflow-hidden">
         <Image
-          src={anime.poster || "/placeholder-banner.jpg"}
+          src={anime.poster || "/placeholder-banner.svg"}
           alt={anime.title || "Anime"}
           fill
+          sizes="100vw"
           className="object-cover"
-          priority
+          preload
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
           <div className="container max-w-7xl">
             <div className="flex flex-col md:flex-row gap-6">
-              <div className="relative w-48 h-72 flex-shrink-0 rounded-lg overflow-hidden shadow-2xl hidden md:block">
-                <Image
-                  src={anime.poster || "/placeholder-anime.jpg"}
-                  alt={anime.title || "Anime"}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+<div className="relative w-48 h-72 flex-shrink-0 rounded-lg overflow-hidden shadow-2xl hidden md:block">
+                  <Image
+                    src={anime.poster || "/placeholder-anime.svg"}
+                    alt={anime.title || "Anime"}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 192px"
+                    className="object-cover"
+                  />
+                </div>
 
               <div className="flex-1">
-                <h1 className="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
+                <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2 drop-shadow-lg">
                   {anime.title}
                 </h1>
 
@@ -188,12 +191,12 @@ export default function AnimeDetailPage({
                     </Badge>
                   )}
                   {anime.status && (
-                    <Badge variant="outline" className="border-white text-white">
+                    <Badge variant="neutral" className="border-white text-foreground">
                       {anime.status}
                     </Badge>
                   )}
                   {anime.episodes != null && (
-                    <Badge variant="secondary">{anime.episodes} Episodes</Badge>
+                    <Badge variant="neutral">{anime.episodes} Episodes</Badge>
                   )}
                 </div>
 
@@ -204,8 +207,8 @@ export default function AnimeDetailPage({
                       href={`/genres/${encodeURIComponent(genre.toLowerCase())}`}
                     >
                       <Badge
-                        variant="outline"
-                        className="border-gray-400 text-gray-300 hover:bg-white/10 cursor-pointer"
+                        variant="neutral"
+                        className="border-border text-foreground/80 hover:bg-white/10 cursor-pointer"
                       >
                         {genre}
                       </Badge>
@@ -213,9 +216,9 @@ export default function AnimeDetailPage({
                   ))}
                 </div>
 
-                {anime.synopsis && (
-                  <p className="text-gray-300 text-sm line-clamp-3 mb-4">
-                    {anime.synopsis}
+                {formatSynopsis(anime.synopsis) && (
+                  <p className="text-foreground text-sm line-clamp-3 mb-4 whitespace-pre-line">
+                    {formatSynopsis(anime.synopsis)}
                   </p>
                 )}
 
@@ -223,7 +226,7 @@ export default function AnimeDetailPage({
                   <Link href={firstEpisodeId ? `/watch/${firstEpisodeId}?anime=${slug}` : "#"} passHref>
                     <Button
                       size="lg"
-                      className="bg-primary hover:bg-primary/90 text-white font-bold"
+                      className="bg-primary hover:bg-primary/90 text-foreground font-bold"
                     >
                       <Play className="w-5 h-5 mr-2 fill-white" />
                       Watch Now
@@ -231,8 +234,8 @@ export default function AnimeDetailPage({
                   </Link>
                   <Button
                     size="lg"
-                    variant="outline"
-                    className={`border-white text-white hover:bg-white/10 ${
+                    variant="neutral"
+                    className={`border-white text-foreground hover:bg-white/10 ${
                       isFav ? "bg-primary/20" : ""
                     }`}
                     onClick={handleToggleFavorite}
@@ -244,8 +247,8 @@ export default function AnimeDetailPage({
                   </Button>
                   <Button
                     size="lg"
-                    variant="outline"
-                    className="border-white text-white hover:bg-white/10"
+                    variant="neutral"
+                    className="border-white text-foreground hover:bg-white/10"
                     onClick={handleShare}
                   >
                     <Share2 className="w-5 h-5" />
@@ -259,7 +262,7 @@ export default function AnimeDetailPage({
 
       <div className="container px-4">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-white">Episodes</h2>
+          <h2 className="text-2xl font-bold text-foreground">Episodes</h2>
           <div className="flex items-center gap-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -268,18 +271,18 @@ export default function AnimeDetailPage({
                 placeholder="Search episodes..."
                 value={episodeSearch}
                 onChange={(e) => setEpisodeSearch(e.target.value)}
-                className="pl-10 w-64 bg-card border-gray-700 text-white placeholder:text-gray-500"
+                className="pl-10 w-64 bg-secondary-background border-border text-foreground placeholder:text-gray-500"
               />
             </div>
             <Button
-              variant="outline"
+              variant="neutral"
               size="sm"
               onClick={() => setEpisodeSort(episodeSort === "asc" ? "desc" : "asc")}
-              className="border-gray-700 text-white hover:bg-gray-800"
+              className="border-border text-foreground hover:bg-main hover:text-main-foreground"
             >
               {episodeSort === "asc" ? "Oldest First" : "Newest First"}
             </Button>
-            <div className="flex gap-1 border border-gray-700 rounded-md">
+            <div className="flex gap-1 border border-border rounded-md">
               <Button
                 variant={episodeView === "grid" ? "default" : "ghost"}
                 size="sm"

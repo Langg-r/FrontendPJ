@@ -2,15 +2,17 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { STORAGE_KEY } from "@/constants";
 
+type Theme = "system" | "light" | "dark";
+
 interface ThemeState {
-  theme: "dark" | "light"; // Although only dark is specified, preparing for future expansion.
-  setTheme: (theme: "dark" | "light") => void;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
 }
 
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      theme: "dark", // Default to dark as per spec
+      theme: "system",
       setTheme: (theme) => set({ theme }),
     }),
     {
@@ -18,3 +20,13 @@ export const useThemeStore = create<ThemeState>()(
     }
   )
 );
+
+export function getResolvedTheme(theme: Theme): "light" | "dark" {
+  if (theme === "system") {
+    if (typeof window === "undefined") return "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+  return theme;
+}

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
 import { Play, Eye, Calendar } from "lucide-react";
 
 interface Episode {
@@ -24,47 +23,47 @@ export function EpisodeCard({ episode, animeSlug, isWatched }: EpisodeCardProps)
   const href = animeSlug ? `/watch/${episode.id}?anime=${animeSlug}` : `/watch/${episode.id}`;
 
   return (
-    <Link href={href}>
-      <Card className="group overflow-hidden border-none bg-card hover:ring-2 hover:ring-primary transition-all duration-300 cursor-pointer">
-        <div className="flex gap-3 p-3">
-          <div className="relative w-32 h-20 flex-shrink-0 overflow-hidden rounded-md">
-            <Image
-              src={episode.thumbnail || "/placeholder-episode.jpg"}
-              alt={episode.title}
-              fill
-              className="object-cover group-hover:scale-110 transition-transform duration-300"
-              sizes="128px"
-            />
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50">
-              <Play className="w-6 h-6 text-white fill-white" />
+    <Link href={href} className="group block">
+      <article className="nb-hover-lift flex gap-3 overflow-hidden rounded-base border-2 border-border bg-secondary-background p-3 shadow-shadow">
+        <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-base border-2 border-border">
+          <Image
+            src={episode.thumbnail || "/placeholder-episode.svg"}
+            alt={episode.title}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            sizes="128px"
+          />
+          <div className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition-opacity group-hover:bg-foreground/40 group-hover:opacity-100">
+            <span className="inline-flex size-9 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
+              <Play className="size-4 fill-current" />
+            </span>
+          </div>
+          {isWatched && (
+            <div className="absolute right-1 top-1 inline-flex size-6 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
+              <Eye className="size-3" />
             </div>
-            {isWatched && (
-              <div className="absolute top-1 right-1 bg-primary/90 rounded-full p-1">
-                <Eye className="w-3 h-3 text-white" />
-              </div>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h4 className="line-clamp-2 text-sm font-heading text-foreground">
+            Episode {episode.episodeNumber}: {episode.title}
+          </h4>
+          <div className="flex items-center gap-3 text-xs text-foreground/60">
+            {episode.releaseDate && (
+              <span className="flex items-center gap-1">
+                <Calendar className="size-3" />
+                {episode.releaseDate}
+              </span>
+            )}
+            {episode.views && (
+              <span className="flex items-center gap-1">
+                <Eye className="size-3" />
+                {episode.views}
+              </span>
             )}
           </div>
-          <div className="flex-1 min-w-0">
-            <h4 className="font-semibold text-sm text-white line-clamp-2 mb-1">
-              Episode {episode.episodeNumber}: {episode.title}
-            </h4>
-            <div className="flex items-center gap-2 text-xs text-gray-400">
-              {episode.releaseDate && (
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {episode.releaseDate}
-                </span>
-              )}
-              {episode.views && (
-                <span className="flex items-center gap-1">
-                  <Eye className="w-3 h-3" />
-                  {episode.views}
-                </span>
-              )}
-            </div>
-          </div>
         </div>
-      </Card>
+      </article>
     </Link>
   );
 }

@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="flex flex-col items-center justify-center min-h-[400px] p-6 text-center">
           <AlertCircle className="w-16 h-16 text-red-500 mb-4" />
-          <h2 className="text-2xl font-bold text-white mb-2">Something went wrong</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-2">Something went wrong</h2>
           <p className="text-gray-400 mb-6">
             We apologize for the inconvenience. Please try again.
           </p>
